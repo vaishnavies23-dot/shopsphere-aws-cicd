@@ -1,0 +1,35 @@
+{
+  "family": "shopsphere-task",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
+  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/shopsphere-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/shopsphere-ecs-task-role",
+  "containerDefinitions": [
+    {
+      "name": "shopsphere-container",
+      "image": "ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/shopsphere-backend:initial",
+      "essential": true,
+      "portMappings": [{ "containerPort": 5000, "protocol": "tcp" }],
+      "environment": [
+        { "name": "PORT", "value": "5000" },
+        { "name": "NODE_ENV", "value": "production" }
+      ],
+      "secrets": [
+        { "name": "DATABASE_URL", "valueFrom": "SECRET_ARN:DATABASE_URL::" },
+        { "name": "JWT_SECRET", "valueFrom": "SECRET_ARN:JWT_SECRET::" },
+        { "name": "CLIENT_ORIGIN", "valueFrom": "SECRET_ARN:CLIENT_ORIGIN::" }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/shopsphere",
+          "awslogs-region": "ap-south-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      }
+    }
+  ]
+}
