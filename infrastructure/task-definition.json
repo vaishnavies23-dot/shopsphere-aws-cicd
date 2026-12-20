@@ -5,12 +5,12 @@
   "cpu": "512",
   "memory": "1024",
   "runtimePlatform": { "cpuArchitecture": "X86_64", "operatingSystemFamily": "LINUX" },
-  "executionRoleArn": "arn:aws:iam::ACCOUNT_ID:role/shopsphere-ecs-execution-role",
-  "taskRoleArn": "arn:aws:iam::ACCOUNT_ID:role/shopsphere-ecs-task-role",
+  "executionRoleArn": "arn:aws:iam::344402844017:role/shopsphere-ecs-execution-role",
+  "taskRoleArn": "arn:aws:iam::344402844017:role/shopsphere-ecs-task-role",
   "containerDefinitions": [
     {
       "name": "shopsphere-container",
-      "image": "ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/shopsphere-backend:initial",
+      "image": "344402844017.dkr.ecr.ap-south-2.amazonaws.com/shopsphere-backend:initial",
       "essential": true,
       "portMappings": [{ "containerPort": 5000, "protocol": "tcp" }],
       "environment": [
@@ -18,9 +18,9 @@
         { "name": "NODE_ENV", "value": "production" }
       ],
       "secrets": [
-        { "name": "DATABASE_URL", "valueFrom": "SECRET_ARN:DATABASE_URL::" },
-        { "name": "JWT_SECRET", "valueFrom": "SECRET_ARN:JWT_SECRET::" },
-        { "name": "CLIENT_ORIGIN", "valueFrom": "SECRET_ARN:CLIENT_ORIGIN::" }
+        { "name": "DATABASE_URL", "valueFrom": "arn:aws:secretsmanager:ap-south-2:344402844017:secret:shopsphere/prod-9KbgDN:DATABASE_URL::" },
+        { "name": "JWT_SECRET", "valueFrom": "arn:aws:secretsmanager:ap-south-2:344402844017:secret:shopsphere/prod-9KbgDN:JWT_SECRET::" },
+        { "name": "CLIENT_ORIGIN", "valueFrom": "arn:aws:secretsmanager:ap-south-2:344402844017:secret:shopsphere/prod-9KbgDN:CLIENT_ORIGIN::" }
       ],
       "logConfiguration": {
         "logDriver": "awslogs",
