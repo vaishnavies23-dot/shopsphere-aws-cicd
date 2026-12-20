@@ -29,12 +29,12 @@ jobs:
       - run: npm run build
         env:
           # Fast track: http://<ALB_DNS>/api   Full guide with CloudFront: /api
-          VITE_API_URL: ${{ vars.VITE_API_URL || '/api' }}
+          VITE_API_URL: ${{ secrets.VITE_API_URL || '/api' }}
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
           aws-region: ap-south-2
-      - run: aws s3 sync dist s3://${{ vars.FRONTEND_BUCKET }} --delete
+      - run: aws s3 sync dist s3://${{ secrets.FRONTEND_BUCKET }} --delete
       - name: Clear CloudFront cache (only if DISTRIBUTION_ID is set)
         if: ${{ vars.DISTRIBUTION_ID != '' }}
         run: aws cloudfront create-invalidation --distribution-id ${{ vars.DISTRIBUTION_ID }} --paths "/*"
