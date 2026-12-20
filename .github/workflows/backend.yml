@@ -14,7 +14,7 @@ permissions:
   contents: read
 
 env:
-  AWS_REGION: ap-south-1
+  AWS_REGION: ap-south-2
   ECR_REPOSITORY: shopsphere-backend
   ECS_CLUSTER: shopsphere-cluster
   ECS_SERVICE: shopsphere-service

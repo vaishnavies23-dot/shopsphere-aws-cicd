@@ -33,7 +33,7 @@ jobs:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ap-south-1
+          aws-region: ap-south-2
       - run: aws s3 sync dist s3://${{ vars.FRONTEND_BUCKET }} --delete
       - name: Clear CloudFront cache (only if DISTRIBUTION_ID is set)
         if: ${{ vars.DISTRIBUTION_ID != '' }}

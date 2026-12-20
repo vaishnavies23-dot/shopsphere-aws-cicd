@@ -10,7 +10,7 @@
   "containerDefinitions": [
     {
       "name": "shopsphere-container",
-      "image": "ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/shopsphere-backend:initial",
+      "image": "ACCOUNT_ID.dkr.ecr.ap-south-2.amazonaws.com/shopsphere-backend:initial",
       "essential": true,
       "portMappings": [{ "containerPort": 5000, "protocol": "tcp" }],
       "environment": [
@@ -26,7 +26,7 @@
         "logDriver": "awslogs",
         "options": {
           "awslogs-group": "/ecs/shopsphere",
-          "awslogs-region": "ap-south-1",
+          "awslogs-region": "ap-south-2",
           "awslogs-stream-prefix": "ecs"
         }
       }
