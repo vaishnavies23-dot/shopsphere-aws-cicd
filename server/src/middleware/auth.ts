@@ -28,3 +28,11 @@ export function authenticate(req: AuthRequest, res: Response, next: NextFunction
     return res.status(401).json({ message: "Invalid or expired token" });
   }
 }
+
+// Use after authenticate: only lets ADMIN users continue
+export function requireAdmin(req: AuthRequest, res: Response, next: NextFunction) {
+  if (req.user?.role !== "ADMIN") {
+    return res.status(403).json({ message: "Admin access required" });
+  }
+  next();
+}
