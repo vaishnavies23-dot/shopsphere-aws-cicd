@@ -295,8 +295,6 @@ shopsphere-aws-cicd/
 
 ## Author
 
-## Author
-
 **Vaishnavi E**
 
 GitHub: https://github.com/vaishnavies23-dot
