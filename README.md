@@ -295,8 +295,10 @@ shopsphere-aws-cicd/
 
 ## Author
 
-**Vaishu**
+## Author
+
+**Vaishnavi E**
 
 GitHub: https://github.com/vaishnavies23-dot
 
-*Hands-on AWS project. The code and setup steps were prepared with AI assistance. I deployed and tested the application on AWS myself.*
+*Developed as a hands-on AWS CI/CD cloud portfolio project.*
